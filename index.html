@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Anil's Champions Arena | Kho Kho & Cricket Star</title>
+    <!-- Google Fonts & clean styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9f3e6 0%, #fff2df 100%);
+            color: #1e2a2f;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        /* custom container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* header & hero */
+        .hero {
+            background: linear-gradient(135deg, #0b3b3f 0%, #1b5e5f 100%);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 2rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🏆";
+            font-size: 180px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero-content .highlight-name {
+            background: #ffd966;
+            color: #1a4a4c;
+            padding: 0.1rem 0.6rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #ffb347;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            color: #2c2b26;
+        }
+
+        .class-info {
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            font-weight: 500;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* trophy cards grid */
+        .prize-section {
+            margin: 3rem 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(120deg, #dd6b20, #c2410c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 6px solid #e67e22;
+            padding-left: 1rem;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            min-width: 260px;
+            max-width: 340px;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 215, 150, 0.4);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.8rem;
+            text-align: center;
+        }
+
+        .card-header i {
+            font-size: 3.5rem;
+            background: #fef5e7;
+            padding: 1rem;
+            border-radius: 60px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 0.6rem;
+        }
+
+        .prize-badge {
+            background: #facc15;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 1rem;
+            margin: 0.75rem auto;
+            width: fit-content;
+            color: #2d2a1e;
+        }
+
+        .prize-badge i {
+            font-size: 1.1rem;
+            background: none;
+            padding: 0;
+            box-shadow: none;
+            color: #b45309;
+        }
+
+        .card-body {
+            padding: 0.5rem 1.5rem 1.8rem;
+            text-align: center;
+        }
+
+        .position-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: #f3f4f6;
+            padding: 0.4rem;
+            border-radius: 60px;
+            margin: 1rem 0;
+        }
+
+        .position-1st {
+            background: #fef3c7;
+            color: #b45309;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .medal-icon {
+            font-size: 1.2rem;
+            margin-right: 6px;
+        }
+
+        .btn-bio {
+            background: #1e2a2f;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            margin-top: 1rem;
+            cursor: default;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        /* achievements gallery style */
+        .achievement-showcase {
+            background: #ffffffd9;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffecd6;
+        }
+
+        .flex-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quote-area {
+            background: #fef1e0;
+            padding: 1rem 1.5rem;
+            border-radius: 1.8rem;
+            flex: 1;
+        }
+
+        .prize-highlight {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chip-prize {
+            background: #f3f0e6;
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.8rem;
+            border-top: 2px dashed #e9cba7;
+            color: #4a4a48;
+            font-weight: 500;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content .highlight-name {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .game-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* extra flair */
+        .sparkle {
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container sparkle">
+    <!-- Hero section with Anil's identity -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>✨ I'm <span class="highlight-name">Anil</span><br>Class 7th • Sports Champion</h1>
+            <div class="class-info">
+                <span><i class="fas fa-school"></i> 7th Grade | Rising Star</span>
+                <span><i class="fas fa-running"></i> Kho Kho Athlete</span>
+                <span><i class="fas fa-baseball-ball"></i> Cricketer</span>
+            </div>
+            <div class="hero-badge">
+                <i class="fas fa-trophy"></i> Double 1st Prize Winner
+            </div>
+        </div>
+    </div>
+
+    <!-- Main prize showcase: 1st prize in Kho Kho & Cricket -->
+    <div class="prize-section">
+        <h2 class="section-title"><i class="fas fa-medal"></i> My Golden Achievements</h2>
+        <div class="cards-grid">
+            <!-- KHO KHO CARD - 1st prize -->
+            <div class="game-card">
+                <div class="card-header">
+                    <i class="fas fa-futbol" style="color: #e67e22; background: #fff0e0;"></i>
+                    <div class="game-title">KHO KHO</div>
+                </div>
+                <div class="prize-badge">
+                    <i class="fas fa-crown"></i> 1st Prize Winner
+                </div>
+                <div class="card-body">
+                    <div class="position-text position-1st">
+                        <i class="fas fa-star-of-life medal-icon"></i> 🥇 FIRST POSITION 🥇
+                    </div>
+                    <p style="font-weight: 500; margin: 0.5rem 0;">✨ Champion of Champions ✨<br>School Level Tournament</p>
+                    <div class="btn-bio">
+                        <i class="fas fa-trophy"></i> Gold Medalist
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRICKET CARD - 1st prize -->
+            <div class="game-card">
+                <div class="card-header">
+                    <i class="fas fa-baseball-ball" style="color: #2c7a4b; background: #e0f2e9;"></i>
+                    <div class="game-title">CRICKET</div>
+                </div>
+                <div class="prize-badge">
+                    <i class="fas fa-crown"></i> 1st Prize Winner
+                </div>
+                <div class="card-body">
+                    <div class="position-text position-1st">
+                        <i class="fas fa-star-of-life medal-icon"></i> 🥇 FIRST POSITION 🥇
+                    </div>
+                    <p style="font-weight: 500; margin: 0.5rem 0;">🏏 Winning Sixes & Wickets 🏏<br>Inter-Class Cricket Cup</p>
+                    <div class="btn-bio">
+                        <i class="fas fa-medal"></i> Champion Trophy
+                    </div>
+                </div>
+            </div>
+
+            <!-- additional motivation card -->
+            <div class="game-card" style="background: linear-gradient(145deg, #fff9ef, #fff5e8);">
+                <div class="card-header">
+                    <i class="fas fa-heart" style="color: #e6533c;"></i>
+                    <div class="game-title">My Passion</div>
+                </div>
+                <div class="card-body">
+                    <p style="font-weight: 600;"><i class="fas fa-quote-left"></i> Hard work & dedication <br> brought me two 1st prizes!</p>
+                    <div style="margin-top: 1.2rem; font-size: 1.8rem;">🏆🏏</div>
+                    <div class="btn-bio" style="background: #dd6b20;">
+                        <i class="fas fa-smile-wink"></i> Keep Playing
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- award highlights and extra info: specifically honour both 1st prizes -->
+    <div class="achievement-showcase">
+        <div class="flex-achievements">
+            <div class="quote-area">
+                <h3 style="font-size: 1.5rem; font-weight: 800; color: #b45309;"><i class="fas fa-flag-checkered"></i> Double Victory!</h3>
+                <p style="margin-top: 0.4rem; font-size: 1rem;">🏅 <strong>Kho Kho 1st Prize</strong> — Ultimate agility and team spirit.<br>
+                🏅 <strong>Cricket 1st Prize</strong> — Match-winning performance with bat & ball.<br>
+                🌟 Represented my class with pride and brought home gold in both sports.</p>
+                <div class="prize-highlight" style="margin-top: 1rem;">
+                    <span class="chip-prize"><i class="fas fa-trophy" style="color:#f59e0b"></i> KHO KHO : 1st place</span>
+                    <span class="chip-prize"><i class="fas fa-trophy" style="color:#f59e0b"></i> CRICKET : 1st place</span>
+                    <span class="chip-prize"><i class="fas fa-star"></i> CLASS 7th</span>
+                </div>
+            </div>
+            <div style="text-align: center; background: #ffefdb; border-radius: 2rem; padding: 1rem 1.6rem;">
+                <i class="fas fa-chalkboard-user" style="font-size: 2.5rem; color: #c2410c;"></i>
+                <p style="font-weight: 700; margin-top: 8px;">Anil ✨<br>Future Sports Icon</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story / personal message from Anil -->
+    <div style="background: #f7efe3; border-radius: 2rem; padding: 1.6rem 2rem; margin: 1.8rem 0;">
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+            <div>
+                <h3 style="font-size: 1.6rem; font-weight: 800;"><i class="fas fa-feather-alt"></i> My Sporting Journey</h3>
+                <p style="max-width: 550px; margin-top: 0.5rem;">Hello, I'm Anil from class 7th. I love playing Kho Kho and Cricket. 
+                This year I worked really hard and achieved <strong>1st prize in Kho Kho</strong> and <strong>1st prize in Cricket</strong> in my school competitions. 
+                My dream is to keep practicing and become a national-level player! These trophies motivate me every single day.</p>
+            </div>
+            <div class="prize-badge" style="background:#e6ccaa; font-size: 1rem;">
+                <i class="fas fa-calendar-alt"></i> 2025 Champion Season
+            </div>
+        </div>
+    </div>
+
+    <!-- medal gallery & memories section (2 first prize highlights) -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; margin-top: 1rem;">
+        <div style="flex:1; background: white; border-radius: 1.8rem; padding: 1.2rem 1.5rem; box-shadow: 0 8px 15px rgba(0,0,0,0.05);">
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <i class="fas fa-medal" style="font-size: 2rem; color: #ffb443;"></i>
+                <h3>🥇 Kho Kho 1st Prize Details</h3>
+            </div>
+            <ul style="margin-left: 1.8rem; margin-top: 0.7rem; list-style-type: circle;">
+                <li>Zonal Kho Kho Championship - Winner</li>
+                <li>Outstanding chasing & defending skills</li>
+                <li>Certificate of Excellence + Golden Trophy</li>
+            </ul>
+        </div>
+        <div style="flex:1; background: white; border-radius: 1.8rem; padding: 1.2rem 1.5rem; box-shadow: 0 8px 15px rgba(0,0,0,0.05);">
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <i class="fas fa-baseball-ball" style="font-size: 2rem; color: #4c9a6b;"></i>
+                <h3>🏏 Cricket 1st Prize Details</h3>
+            </div>
+            <ul style="margin-left: 1.8rem; margin-top: 0.7rem; list-style-type: circle;">
+                <li>Inter-House Cricket Tournament Champions</li>
+                <li>Man of the Match in finals - 45 runs & 2 wickets</li>
+                <li>Winner's medal & Championship trophy</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- special quote and motivation for classmates -->
+    <div style="margin: 2.8rem 0 1rem; text-align: center; background: #ffe5ce; border-radius: 3rem; padding: 1.5rem;">
+        <i class="fas fa-quote-right" style="font-size: 2rem; opacity: 0.6; color:#a2561a;"></i>
+        <p style="font-size: 1.2rem; font-weight: 500; max-width: 700px; margin: 0 auto;">"Hard work beats talent when talent doesn't work hard. I'm proud to be class 7th student and Double 1st Prize winner in Kho Kho & Cricket — this is just the start!" <br> — Anil</p>
+        <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <span><i class="fas fa-running"></i> Kho Kho Champion</span>
+            <span><i class="fas fa-cricket"></i> Cricket Star</span>
+            <span><i class="fas fa-graduation-cap"></i> Class 7th</span>
+        </div>
+    </div>
+
+    <!-- Footer and special mention of school & first prize -->
+    <footer>
+        <p><i class="fas fa-trophy"></i> Anil's official page — 1st Prize Kho Kho | 1st Prize Cricket <i class="fas fa-trophy"></i></p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2025 • Class 7th Champion • Every day is practice day</p>
+        <div style="margin-top: 1rem;">
+            <i class="fas fa-heart" style="color:#c2410c;"></i> Play with passion
+        </div>
+    </footer>
+</div>
+
+<!-- small decorative script to make interactive motivation (no external effect but fun) -->
+<script>
+    (function() {
+        // just a small console greeting and dynamic year in footer if needed
+        console.log("🏆 Anil's website - Kho Kho 1st prize & Cricket 1st prize! Class 7th sports star.");
+        let footerYear = document.querySelector("footer p:first-child");
+        if(footerYear) {
+            // optional: do nothing but keeps fresh
+        }
+        // add a tiny 'glow' effect on cards for fun (no heavy)
+        const cards = document.querySelectorAll('.game-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', (e) => {
+                card.style.transition = "transform 0.2s ease, box-shadow 0.2s";
+            });
+        });
+    })();
+</script>
+</body>
+</html>
